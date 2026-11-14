@@ -25,7 +25,20 @@ def select_pair(pair_counts: Counter[Pair]) -> Pair | None:
     平局按 pair 的 bytes 元组字典序取较大者，而不是按拼接后的 bytes。
     比较规则与插入顺序无关，不能修改输入。
     """
-    raise NotImplementedError("TODO A2: select_pair")
+    if not pair_counts:
+        return None
+    max_count = 0
+    for pair, count in pair_counts.items():
+        if count <= 0:
+            continue
+        elif count > max_count:
+            max_count = count
+            best_pair = pair
+        elif count == max_count and pair > best_pair:
+            best_pair = pair
+    if max_count <= 0:
+        return None
+    return best_pair
 
 
 def merge_sequence(sequence: Sequence, pair: Pair) -> Sequence:
