@@ -2,7 +2,7 @@
 
 from collections import Counter
 
-from .common import MergeStep, Pair, Sequence, TrainingResult, Word, check_record, initialize
+from .common import MergeStep, Pair, Sequence, TrainingResult, adjacent_pairs, Word, check_record, initialize
 
 
 def count_pairs(words: list[Word]) -> Counter[Pair]:
@@ -12,7 +12,11 @@ def count_pairs(words: list[Word]) -> Counter[Pair]:
     例如 Word((b'a', b'a', b'a'), 3) 对 (b'a', b'a') 贡献 6。
     不计跨 Word 的 pair；不能修改输入。空输入返回空 Counter。
     """
-    raise NotImplementedError("TODO A1: count_pairs")
+    pair_counts: Counter[Pair] = Counter()
+    for word in words:
+        for pair, frequency in adjacent_pairs(word.tokens).items():
+            pair_counts[pair] += word.frequency * frequency
+    return pair_counts
 
 
 def select_pair(pair_counts: Counter[Pair]) -> Pair | None:
