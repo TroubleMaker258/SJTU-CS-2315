@@ -15,11 +15,11 @@ class Linear(nn.Module):
         """
         super().__init__()
         self.weight = nn.Parameter(torch.empty(out_features, in_features, device=device, dtype=dtype))
-        raise NotImplementedError("TODO T1-init: Linear.__init__ — 初始化 self.weight")
+        nn.init.trunc_normal_(self.weight, mean=0.0, std=math.sqrt(2 / (in_features + out_features)), a=-3 * math.sqrt(2 / (in_features + out_features)), b=3 * math.sqrt(2 / (in_features + out_features)))
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         """T1：Y = X Wᵀ。x [..., Din]，weight [Dout, Din] → [..., Dout]，没有 bias。"""
-        raise NotImplementedError("TODO T1: Linear.forward")
+        return x @ self.weight.T
 
 
 class Embedding(nn.Module):
