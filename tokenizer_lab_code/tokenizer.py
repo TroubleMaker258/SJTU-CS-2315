@@ -6,7 +6,7 @@ import regex
 
 from .common import Pair, validate_special_tokens
 from .pretokenize import PATTERN, split_special
-
+from .naive import merge_sequence
 
 class Tokenizer:
     """PDF §2.6：由 vocab / merges 构造，或通过 from_files 读取双文件。"""
@@ -59,7 +59,21 @@ class Tokenizer:
         self.byte_to_id 提供最终 bytes -> ID 映射，可复用 A3。
         不修改词表或 merges；空 bytes 返回空列表。
         """
-        raise NotImplementedError("TODO C1: encode_pretoken")
+        if not raw:
+            return []
+        sequence = tuple(bytes([b]) for b in raw)
+        while True:
+            max_pair = None
+            for i in range(len(sequence) - 1):
+                pair = (sequence[i], sequence[i + 1])
+                if pair in self.merge_ranks:
+                    if max_pair is None or self.merge_ranks[pair] < self.merge_ranks[max_pair]:
+                        max_pair = pair
+            if max_pair is None:
+                break
+            sequence = merge_sequence(sequence, max_pair)
+        return [self.byte_to_id[b] for b in sequence]
+
 
     def encode(self, text: str) -> list[int]:
         if not isinstance(text, str):
