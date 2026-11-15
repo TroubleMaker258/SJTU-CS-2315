@@ -70,7 +70,9 @@ def record_merge(result: TrainingResult, pair: Pair) -> None:
     连续 ID、复用已有词条和同步反向索引。merges 仍须记录本次 pair。
     不要改变已有 ID、trace 或普通字节的映射。
     """
-    raise NotImplementedError("TODO A4: record_merge")
+    raw = pair[0] + pair[1]
+    result.register_token(raw)
+    result.merges.append(pair)
 
 
 def train(
