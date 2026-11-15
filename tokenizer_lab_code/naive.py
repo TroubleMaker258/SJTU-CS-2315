@@ -47,7 +47,20 @@ def merge_sequence(sequence: Sequence, pair: Pair) -> Sequence:
     (a,a,a) 合并 (a,a) 得 (aa,a)，不是 (a,aa)，也不是 (aaa,)。
     未命中、空序列和单 token 序列保持不变。不能跨 pre-token 合并。
     """
-    raise NotImplementedError("TODO A3: merge_sequence")
+    result: list[bytes] = []
+    i = 0
+    while i < len(sequence):
+        if i + 1 < len(sequence):
+            if sequence[i] == pair[0] and sequence[i + 1] == pair[1]:
+                result.append(pair[0] + pair[1])
+                i += 2  # Skip the next token since we merged it
+            else:
+                result.append(sequence[i])
+                i += 1
+        else:
+            result.append(sequence[i])
+            i += 1
+    return tuple(result)
 
 
 def record_merge(result: TrainingResult, pair: Pair) -> None:
