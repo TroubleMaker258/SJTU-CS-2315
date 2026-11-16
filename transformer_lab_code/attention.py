@@ -18,7 +18,12 @@ def scaled_dot_product_attention(q, k, v, mask=None):
     softmax 沿 key 维度；mask 为 False 的分数为 -∞，True 表示允许关注。
     复用本阶段的 softmax；不要调用融合 attention。Q 和 K 长度不一定相等。
     """
-    raise NotImplementedError("TODO T7: scaled_dot_product_attention")
+    d_k = q.shape[-1]
+    q_kt = q @ k.transpose(-2,-1)
+    scaled_scores = q_kt / d_k**0.5
+    masked_scores = apply_mask(scaled_scores, mask)
+    attention_weights = softmax(masked_scores, dim=-1)
+    return attention_weights @ v
 
 
 class RotaryPositionalEmbedding(nn.Module):
