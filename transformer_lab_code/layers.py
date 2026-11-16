@@ -46,7 +46,7 @@ class RMSNorm(nn.Module):
         """
         super().__init__()
         self.weight = nn.Parameter(torch.ones(d_model, device=device, dtype=dtype))
-        raise NotImplementedError("TODO T3-init: RMSNorm.__init__ — 保存 eps")
+        self.eps = eps
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         """PDF rmsnorm / T3：输入 [..., D]，返回相同形状与原 dtype。
@@ -55,9 +55,9 @@ class RMSNorm(nn.Module):
         求和范围为最后一维的 D 个特征；不减均值。
         """
         original_dtype = x.dtype
-        x = x.float()
-        result = None
-        raise NotImplementedError("TODO T3: RMSNorm.forward — 计算 result")
+        x = x.to(torch.float32)
+        rms = torch.sqrt(torch.mean(x ** 2, dim=-1, keepdim=True) + self.eps)
+        result = self.weight * x / rms
         return result.to(original_dtype)
 
 
