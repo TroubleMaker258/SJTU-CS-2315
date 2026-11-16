@@ -31,11 +31,11 @@ class Embedding(nn.Module):
         """
         super().__init__()
         self.weight = nn.Parameter(torch.empty(num_embeddings, embedding_dim, device=device, dtype=dtype))
-        raise NotImplementedError("TODO T2-init: Embedding.__init__ — 初始化 self.weight")
+        nn.init.trunc_normal_(self.weight, mean=0.0, std=1.0, a=-3.0, b=3.0)
 
     def forward(self, token_ids: torch.Tensor) -> torch.Tensor:
         """T2：E(i) = W 的第 i 行。整数 IDs [...] → 向量 [..., D]。"""
-        raise NotImplementedError("TODO T2: Embedding.forward")
+        return self.weight[token_ids]
 
 
 class RMSNorm(nn.Module):
