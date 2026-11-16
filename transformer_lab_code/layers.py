@@ -63,7 +63,7 @@ class RMSNorm(nn.Module):
 
 def silu(x):
     """T4：SiLU(x) = x σ(x)，其中 σ(x) = 1 / (1 + exp(-x))；逐元素计算。"""
-    raise NotImplementedError("TODO T4: silu")
+    return x * torch.sigmoid(x)
 
 
 class SwiGLU(nn.Module):
@@ -74,14 +74,18 @@ class SwiGLU(nn.Module):
         将 device、dtype 传递给各个子层，属性名需与 forward 和测试接口一致。
         """
         super().__init__()
-        raise NotImplementedError("TODO T5-init: SwiGLU.__init__ — 创建 w1、w2、w3")
+        self.w1 = Linear(d_model, d_ff, device=device, dtype=dtype)
+        self.w3 = Linear(d_model, d_ff, device=device, dtype=dtype)
+        self.w2 = Linear(d_ff, d_model, device=device, dtype=dtype)
 
     def forward(self, x):
         """T5：SwiGLU(x) = (SiLU(x W₁ᵀ) ⊙ (x W₃ᵀ)) W₂ᵀ。
 
         W₁、W₃ 的形状为 [d_ff,d_model]，W₂ 为 [d_model,d_ff]；⊙ 为逐元素乘法。
         """
-        raise NotImplementedError("TODO T5: SwiGLU.forward")
+        a = silu(self.w1(x))
+        b = self.w3(x)
+        return self.w2(a * b)
 
 
 def softmax(x, dim=-1):
