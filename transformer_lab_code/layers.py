@@ -95,4 +95,7 @@ def softmax(x, dim=-1):
     本课程保证每行至少有一个未被屏蔽的有限值，不要求处理全 -inf 行。
     不能调用 torch.softmax / nn.functional.softmax。
     """
-    raise NotImplementedError("TODO T6: softmax")
+    m = torch.max(x, dim = dim, keepdim = True).values
+    exp_x = torch.exp(x - m)
+    sum_exp_x = torch.sum(exp_x, dim = dim, keepdim = True)
+    return exp_x / sum_exp_x
