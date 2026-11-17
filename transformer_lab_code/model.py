@@ -111,7 +111,12 @@ class TransformerLM(nn.Module):
         """
         if token_ids.shape[-1] > self.context_length or token_ids.shape[-1] == 0:
             raise ValueError("输入长度必须在 [1, context_length] 内")
-        raise NotImplementedError("TODO T11: TransformerLM.forward")
-
+        x = self.token_embeddings(token_ids)
+        token_positions = torch.arange(token_ids.shape[-1], device=token_ids.device)
+        for layer in self.layers:
+            x = layer(x, token_positions)
+        x = self.ln_final(x)
+        logits = self.lm_head(x)
+        return logits
     def config_dict(self):
         return asdict(self.config)
