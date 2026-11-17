@@ -59,7 +59,8 @@ def causal_mask(length, device=None):
 
     M_ij = True 当且仅当 j ≤ i；其余为 False。
     """
-    raise NotImplementedError("TODO T9: causal_mask")
+    a = torch.ones((length, length), device=device, dtype=torch.bool)
+    return torch.tril(a)
 
 
 def split_heads(x, num_heads):
