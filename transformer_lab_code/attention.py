@@ -49,8 +49,8 @@ class RotaryPositionalEmbedding(nn.Module):
         while cos.ndim < x.ndim:
             cos, sin = cos.unsqueeze(-3), sin.unsqueeze(-3)
         even, odd = x[..., 0::2], x[..., 1::2]
-        rotated_even = rotated_odd = None
-        raise NotImplementedError("TODO T8: RotaryPositionalEmbedding.forward — 两条旋转公式")
+        rotated_even = even * cos - odd * sin
+        rotated_odd = even * sin + odd * cos
         return torch.stack((rotated_even, rotated_odd), dim=-1).flatten(-2)
 
 
