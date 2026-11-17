@@ -73,7 +73,9 @@ class TransformerBlock(nn.Module):
         y = x + Attention(RMSNorm₁(x))
         z = y + FFN(RMSNorm₂(y))
         """
-        raise NotImplementedError("TODO T10: TransformerBlock.forward")
+        y = x + self.attn(self.ln1(x), token_positions)
+        z = y + self.ffn(self.ln2(y))
+        return z
 
 
 class TransformerLM(nn.Module):
