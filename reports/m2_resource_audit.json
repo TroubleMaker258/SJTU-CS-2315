@@ -1,0 +1,431 @@
+{
+  "date": "2026-11-18",
+  "commit": "ad1605cea3c2817d77ceb7f69dd60ca42efaedfb",
+  "commit_message": "feat(transformer): implement language model forward",
+  "config_role": "reference resource exercise, not confirmed mandated M2 config",
+  "model_config": {
+    "vocab_size": 10000,
+    "context_length": 256,
+    "d_model": 256,
+    "num_layers": 4,
+    "num_heads": 8,
+    "d_ff": 704,
+    "rope_theta": 10000,
+    "use_rope": true,
+    "use_norm": true,
+    "ffn_type": "swiglu",
+    "tie_embeddings": false
+  },
+  "batch_size": 8,
+  "head_dim": 32,
+  "environment": {
+    "python": "3.13.18",
+    "torch": "2.11.0+cu130",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "device": "cpu",
+    "dtype": "float32"
+  },
+  "parameter_count_theory": 8333568,
+  "parameter_count_actual": 8333568,
+  "single_block_parameters": 803328,
+  "all_block_parameters": 3213312,
+  "tied_parameter_count_actual": 5773568,
+  "parameter_inventory": {
+    "token_embeddings.weight": {
+      "shape": [
+        10000,
+        256
+      ],
+      "numel": 2560000
+    },
+    "layers.0.attn.q_proj.weight": {
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536
+    },
+    "layers.0.attn.k_proj.weight": {
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536
+    },
+    "layers.0.attn.v_proj.weight": {
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536
+    },
+    "layers.0.attn.output_proj.weight": {
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536
+    },
+    "layers.0.ln1.weight": {
+      "shape": [
+        256
+      ],
+      "numel": 256
+    },
+    "layers.0.ln2.weight": {
+      "shape": [
+        256
+      ],
+      "numel": 256
+    },
+    "layers.0.ffn.w1.weight": {
+      "shape": [
+        704,
+        256
+      ],
+      "numel": 180224
+    },
+    "layers.0.ffn.w3.weight": {
+      "shape": [
+        704,
+        256
+      ],
+      "numel": 180224
+    },
+    "layers.0.ffn.w2.weight": {
+      "shape": [
+        256,
+        704
+      ],
+      "numel": 180224
+    },
+    "layers.1.attn.q_proj.weight": {
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536
+    },
+    "layers.1.attn.k_proj.weight": {
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536
+    },
+    "layers.1.attn.v_proj.weight": {
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536
+    },
+    "layers.1.attn.output_proj.weight": {
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536
+    },
+    "layers.1.ln1.weight": {
+      "shape": [
+        256
+      ],
+      "numel": 256
+    },
+    "layers.1.ln2.weight": {
+      "shape": [
+        256
+      ],
+      "numel": 256
+    },
+    "layers.1.ffn.w1.weight": {
+      "shape": [
+        704,
+        256
+      ],
+      "numel": 180224
+    },
+    "layers.1.ffn.w3.weight": {
+      "shape": [
+        704,
+        256
+      ],
+      "numel": 180224
+    },
+    "layers.1.ffn.w2.weight": {
+      "shape": [
+        256,
+        704
+      ],
+      "numel": 180224
+    },
+    "layers.2.attn.q_proj.weight": {
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536
+    },
+    "layers.2.attn.k_proj.weight": {
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536
+    },
+    "layers.2.attn.v_proj.weight": {
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536
+    },
+    "layers.2.attn.output_proj.weight": {
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536
+    },
+    "layers.2.ln1.weight": {
+      "shape": [
+        256
+      ],
+      "numel": 256
+    },
+    "layers.2.ln2.weight": {
+      "shape": [
+        256
+      ],
+      "numel": 256
+    },
+    "layers.2.ffn.w1.weight": {
+      "shape": [
+        704,
+        256
+      ],
+      "numel": 180224
+    },
+    "layers.2.ffn.w3.weight": {
+      "shape": [
+        704,
+        256
+      ],
+      "numel": 180224
+    },
+    "layers.2.ffn.w2.weight": {
+      "shape": [
+        256,
+        704
+      ],
+      "numel": 180224
+    },
+    "layers.3.attn.q_proj.weight": {
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536
+    },
+    "layers.3.attn.k_proj.weight": {
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536
+    },
+    "layers.3.attn.v_proj.weight": {
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536
+    },
+    "layers.3.attn.output_proj.weight": {
+      "shape": [
+        256,
+        256
+      ],
+      "numel": 65536
+    },
+    "layers.3.ln1.weight": {
+      "shape": [
+        256
+      ],
+      "numel": 256
+    },
+    "layers.3.ln2.weight": {
+      "shape": [
+        256
+      ],
+      "numel": 256
+    },
+    "layers.3.ffn.w1.weight": {
+      "shape": [
+        704,
+        256
+      ],
+      "numel": 180224
+    },
+    "layers.3.ffn.w3.weight": {
+      "shape": [
+        704,
+        256
+      ],
+      "numel": 180224
+    },
+    "layers.3.ffn.w2.weight": {
+      "shape": [
+        256,
+        704
+      ],
+      "numel": 180224
+    },
+    "ln_final.weight": {
+      "shape": [
+        256
+      ],
+      "numel": 256
+    },
+    "lm_head.weight": {
+      "shape": [
+        10000,
+        256
+      ],
+      "numel": 2560000
+    }
+  },
+  "buffer_inventory": {
+    "layers.0.attn.rope.cos": {
+      "shape": [
+        256,
+        16
+      ],
+      "elements": 4096
+    },
+    "layers.0.attn.rope.sin": {
+      "shape": [
+        256,
+        16
+      ],
+      "elements": 4096
+    },
+    "layers.1.attn.rope.cos": {
+      "shape": [
+        256,
+        16
+      ],
+      "elements": 4096
+    },
+    "layers.1.attn.rope.sin": {
+      "shape": [
+        256,
+        16
+      ],
+      "elements": 4096
+    },
+    "layers.2.attn.rope.cos": {
+      "shape": [
+        256,
+        16
+      ],
+      "elements": 4096
+    },
+    "layers.2.attn.rope.sin": {
+      "shape": [
+        256,
+        16
+      ],
+      "elements": 4096
+    },
+    "layers.3.attn.rope.cos": {
+      "shape": [
+        256,
+        16
+      ],
+      "elements": 4096
+    },
+    "layers.3.attn.rope.sin": {
+      "shape": [
+        256,
+        16
+      ],
+      "elements": 4096
+    }
+  },
+  "flops_per_operation": {
+    "Q": 268435456,
+    "K": 268435456,
+    "V": 268435456,
+    "QK_transpose": 268435456,
+    "attention_times_V": 268435456,
+    "O": 268435456,
+    "FFN_gate_w1": 738197504,
+    "FFN_up_w3": 738197504,
+    "FFN_down_w2": 738197504
+  },
+  "single_block_forward_matmul_flops": 3825205248,
+  "all_blocks_forward_matmul_flops": 15300820992,
+  "lm_head_forward_matmul_flops": 10485760000,
+  "full_model_forward_matmul_flops": 25786580992,
+  "activations": {
+    "Hidden States": {
+      "shape": [
+        8,
+        256,
+        256
+      ],
+      "elements": 524288,
+      "fp32_bytes": 2097152,
+      "bf16_bytes": 1048576
+    },
+    "Q (each of Q/K/V)": {
+      "shape": [
+        8,
+        8,
+        256,
+        32
+      ],
+      "elements": 524288,
+      "fp32_bytes": 2097152,
+      "bf16_bytes": 1048576
+    },
+    "Attention Scores": {
+      "shape": [
+        8,
+        8,
+        256,
+        256
+      ],
+      "elements": 4194304,
+      "fp32_bytes": 16777216,
+      "bf16_bytes": 8388608
+    },
+    "FFN intermediate (each)": {
+      "shape": [
+        8,
+        256,
+        704
+      ],
+      "elements": 1441792,
+      "fp32_bytes": 5767168,
+      "bf16_bytes": 2883584
+    },
+    "Logits": {
+      "shape": [
+        8,
+        256,
+        10000
+      ],
+      "elements": 20480000,
+      "fp32_bytes": 81920000,
+      "bf16_bytes": 40960000
+    }
+  },
+  "tracked_files_unchanged": true,
+  "historical_tests_not_rerun": {
+    "M1": "49 passed in 0.30s",
+    "M1_plus_M2": "68 passed in 0.87s"
+  }
+}
