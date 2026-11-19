@@ -59,7 +59,14 @@ def cosine_schedule(step, max_lr, min_lr, warmup_steps, total_steps):
     """
     if step < 0 or not 0 <= warmup_steps < total_steps or not 0 <= min_lr <= max_lr:
         raise ValueError("无效的学习率日程")
-    raise NotImplementedError("TODO O4: cosine_schedule")
+    if step < warmup_steps:
+        return max_lr * step / warmup_steps
+    elif step < total_steps:
+        progress = (step - warmup_steps) / (total_steps - warmup_steps)
+        cosine_decay = 0.5 * (1 + math.cos(math.pi * progress))
+        return min_lr + (max_lr - min_lr) * cosine_decay
+    else:
+        return min_lr
 
 
 @torch.no_grad()
