@@ -38,13 +38,15 @@ class AdamW(torch.optim.Optimizer):
                 grad, m, v, t = p.grad, state["m"], state["v"], state["t"]
                 lr, eps, weight_decay = group["lr"], group["eps"], group["weight_decay"]
                 # O2：一阶矩 m_t 与二阶矩 v_t 的更新公式见方法说明。
-                m_new = v_new = None
-                raise NotImplementedError("TODO O2: AdamW.step — 更新一阶矩和二阶矩")
+                m_new = m.mul(beta1) + grad.mul(1 - beta1)
+                v_new = v.mul(beta2) + grad.square().mul(1 - beta2)
                 state["m"].copy_(m_new)
                 state["v"].copy_(v_new)
                 # O3：PDF Algorithm 1 的参数更新；ε 位于未作偏差修正的 sqrt(v_t) 外。
-                parameter_new = None
-                raise NotImplementedError("TODO O3: AdamW.step — 计算新参数")
+                bias_correction1 = 1 - beta1**t
+                bias_correction2 = 1 - beta2**t
+                step_size = lr * math.sqrt(bias_correction2) / bias_correction1
+                parameter_new = p * (1 - lr * weight_decay) - step_size * m_new / (v_new.sqrt() + eps)
                 p.copy_(parameter_new)
         return loss
 
