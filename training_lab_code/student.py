@@ -41,4 +41,6 @@ def weighted_validation_loss(batch_mean_losses, token_counts):
     两个等长、非空 Python 列表，token_counts 都为正。
     不要直接平均 batch 的平均值，因为最后一个 batch 可能较小。
     """
-    raise NotImplementedError("TODO S3: weighted_validation_loss")
+    total_tokens = sum(token_counts)
+    weighted_loss = sum(loss * count for loss, count in zip(batch_mean_losses, token_counts))
+    return weighted_loss / total_tokens
