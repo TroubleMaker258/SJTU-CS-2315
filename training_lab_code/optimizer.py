@@ -84,7 +84,14 @@ def clip_gradients(parameters, max_norm):
     if not grads:
         return torch.tensor(0.0)
     norm = scale = None
-    raise NotImplementedError("TODO O5: clip_gradients — 计算全局 norm 和 scale")
+    r = 0
+    for grad in grads:
+        r += grad.float().pow(2).sum()
+    norm = r.sqrt()   
+    if norm <= max_norm:
+        scale = 1.0
+    else:
+        scale = max_norm / (norm + 1e-6)
     if not torch.isfinite(torch.as_tensor(norm)):
         raise FloatingPointError("梯度范数非有限；停止更新以便排查")
     for grad in grads:
