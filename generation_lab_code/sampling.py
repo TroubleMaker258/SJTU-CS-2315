@@ -30,7 +30,12 @@ def nucleus_keep(sorted_probs, top_p):
     必须包含首次使累计概率达到/超过阈值的 token，至少保留一个。
     k = min{m ≥ 1 : Σ_{j=1}^m p_j ≥ top_p}；保留前 k 项。
     """
-    raise NotImplementedError("TODO G3: nucleus_keep")
+    if not 0 < top_p <= 1:
+        raise ValueError("top_p 必须在 (0,1] 范围内")
+    cumulative = sorted_probs.cumsum(dim=-1)
+    keep_first = torch.ones_like(sorted_probs[..., :1], dtype=torch.bool)
+    keep_rest = cumulative[..., :-1] < top_p
+    return torch.cat((keep_first, keep_rest), dim=-1)
 
 
 def sample_next(logits, temperature=1.0, top_p=1.0, generator=None):
