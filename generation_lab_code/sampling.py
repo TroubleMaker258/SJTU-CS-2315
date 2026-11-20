@@ -7,7 +7,9 @@ from transformer_lab_code.layers import softmax  # noqa: F401 -- G2 使用
 
 def last_logits(logits):
     """G1：[B,T,V] → [B,V]。生成时只使用最后一个位置的预测。"""
-    raise NotImplementedError("TODO G1: last_logits")
+    if logits.ndim != 3:
+        raise ValueError("logits 必须为 [B,T,V]")
+    return logits[:, -1, :]
 
 
 def temperature_probabilities(logits, temperature):
