@@ -18,7 +18,9 @@ def temperature_probabilities(logits, temperature):
     输入为 logits，输出为最后一维上的概率；复用本阶段的 softmax。
     greedy 分支由框架单独处理，不能把 temperature=0 代入除法。
     """
-    raise NotImplementedError("TODO G2: temperature_probabilities")
+    if temperature <= 0:
+        raise ValueError("temperature 必须大于 0")
+    return softmax(logits / temperature, dim=-1)
 
 
 def nucleus_keep(sorted_probs, top_p):
