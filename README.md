@@ -48,6 +48,20 @@ M4/M5 的上述命令只验证代码；正式提交还需加 `--submission` 检�
 
 根目录 `test.py` 和 `tests/parallel_tokenizer.py` 是保留的早期原型，不是正式入口。公开接口对照原始 [作业 PDF](cs336_assignment1_basics.pdf) 的橙黄色作业框；本课程以五份实验说明的必做/选做边界为准。
 
+## 本次 Lab5 实现变更
+
+在 [课程简化版](https://github.com/JLiu-1/CS336-assignment1) 上完成实验。以下是相对于初始导入 `c2364de` 的实际改动。
+
+| 阶段 | 修改文件 | 内容 |
+|---|---|---|
+| M1 | [naive.py](tokenizer_lab_code/naive.py)、[tokenizer.py](tokenizer_lab_code/tokenizer.py) | 加权 pair 计数、选择、非重叠合并与登记，按 merge rank 编码及按字节解码 |
+| M2 | [layers.py](transformer_lab_code/layers.py)、[attention.py](transformer_lab_code/attention.py)、[model.py](transformer_lab_code/model.py) | 基础层与初始化、注意力、RoPE、因果掩码、Block 与 LM 前向 |
+| M3 | [losses.py](training_lab_code/losses.py)、[optimizer.py](training_lab_code/optimizer.py) | 稳定交叉熵、AdamW、学习率调度和梯度裁剪 |
+| M4 | [data.py](training_lab_code/data.py)、[student.py](training_lab_code/student.py)、[sampling.py](generation_lab_code/sampling.py) | 批采样、梯度累积与加权验证、末位 logits、温度与 top-p |
+| M5 | 使用框架既有的 `model.use_rope` 开关 | TinyStories 上的 RoPE / NoPE 对照，另做固定词表的 OpenWebText 语料对照 |
+
+新增 [M2 参数和 FLOPs 核算脚本](reports/m2_resource_audit.py)、[机器可读核算结果](reports/m2_resource_audit.json)及 [阶段报告](reports/)。Checkpoint 沿用课程框架。运行配置、日志、生成样本和 checkpoint 按实验存放在本地 `var/`，正式实验代码版本为 `508e7da7416bfe55066ccf20da9f8d979f00f107`。
+
 ## 提交与实验记录
 
 每阶段保留代码版本、配置与真实运行记录。后续实验继续调用前面完成的实现。
